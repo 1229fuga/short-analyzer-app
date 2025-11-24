@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- PWA関連 -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#020617" />
+    <!-- iOS向けアイコン（任意だけど推奨） -->
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+
+    <title>ショート動画構成分析ツール</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <h1>ショート動画構成分析ツール</h1>
+      <p class="subtitle">
+        動画URLと台本（または字幕テキスト）を貼ると、冒頭3秒の改善案と構成テンプレを自動生成します。
+      </p>
+
+      <form id="analyzeForm">
+        <div class="field">
+          <label for="platform">プラットフォーム</label>
+          <select id="platform" name="platform">
+            <option value="youtube">YouTube Shorts</option>
+            <option value="tiktok">TikTok</option>
+            <option value="reels">Instagram Reels</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="videoUrl">動画URL（必須）</label>
+          <input
+            type="url"
+            id="videoUrl"
+            name="videoUrl"
+            placeholder="https://youtu.be/..."
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="scriptText">台本・話している内容・字幕テキスト（必須）</label>
+          <textarea
+            id="scriptText"
+            name="scriptText"
+            rows="8"
+            placeholder="0〜3秒で何を話しているか、どんな映像かを含めて、ざっくりでOKなので書いてください。"
+            required
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="targetAudience">想定視聴者（任意）</label>
+          <input
+            type="text"
+            id="targetAudience"
+            name="targetAudience"
+            placeholder="例：ゲーム実況好きの10〜20代 / 海外リスナー / 日本の社会人 など"
+          />
+        </div>
+
+        <div class="field">
+          <label for="goal">この動画の目的（任意）</label>
+          <input
+            type="text"
+            id="goal"
+            name="goal"
+            placeholder="例：フォロー増やしたい / セール誘導 / 登録者アップ など"
+          />
+        </div>
+
+        <div class="field">
+          <label for="notes">補足メモ（任意）</label>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="3"
+            placeholder="気になる点・絶対に変えたくない要素など"
+          ></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn">分析する</button>
+      </form>
+
+      <div id="loading" class="hidden">分析中… 少しだけお待ちください。</div>
+
+      <div id="result" class="hidden">
+        <h2>分析結果</h2>
+
+        <section>
+          <h3>概要</h3>
+          <p id="summary"></p>
+        </section>
+
+        <section>
+          <h3>現状の問題点</h3>
+          <ul id="problems"></ul>
+        </section>
+
+        <section>
+          <h3>冒頭3秒の分析</h3>
+          <p><strong>現在のフック：</strong> <span id="currentHook"></span></p>
+          <h4>フックの問題点</h4>
+          <ul id="hookProblems"></ul>
+          <h4>改善フック案</h4>
+          <ul id="hookIdeas"></ul>
+        </section>
+
+        <section>
+          <h3>改善後の構成提案</h3>
+          <ul id="structureList"></ul>
+        </section>
+
+        <section>
+          <h3>タイトル案</h3>
+          <ul id="titleIdeas"></ul>
+        </section>
+
+        <section>
+          <h3>ハッシュタグ案</h3>
+          <p id="hashtagIdeas"></p>
+        </section>
+
+        <section>
+          <h3>次回以降使える構成テンプレ</h3>
+          <ul id="nextTemplates"></ul>
+        </section>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
